@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { verifyAdminKey } from '@/lib/admin-auth'
+import { clePontValide } from '@/lib/admin-auth'
 import { obtenirDepotSite } from '@/lib/avis-messages'
 
 /**
@@ -11,10 +11,12 @@ import { obtenirDepotSite } from '@/lib/avis-messages'
  * à la seule console, deux NOMBRES — jamais aucun contenu :
  * { avisEnAttente, messagesNonLus }.
  *
- * Authentification : la clé d'administration partagée (la même
- * valeur ADMIN_API_KEY des deux projets), en en-tête
- * « x-admin-key » ou « Authorization: Bearer … », comparée en
- * temps constant par verifyAdminKey. Sans clé valide : 401.
+ * Authentification : le jeton d'administration partagé, en
+ * en-tête « x-admin-key » ou « Authorization: Bearer … »,
+ * comparé en temps constant par clePontValide — l'empreinte de
+ * la clé si elle a été définie en base (elle fait foi des deux
+ * côtés du pont), sinon la clé brute contre ADMIN_API_KEY.
+ * Sans jeton valide : 401.
  *
  * Sans base configurée (état actuel de production), la route
  * répond { nonConfigure: true } : la console affiche alors « — »
@@ -23,16 +25,16 @@ import { obtenirDepotSite } from '@/lib/avis-messages'
 
 export const dynamic = 'force-dynamic'
 
-function clePartageeValide(requete: Request): boolean {
+async function clePartageeValide(requete: Request): Promise<boolean> {
   const directe = requete.headers.get('x-admin-key')
-  if (directe && verifyAdminKey(directe)) return true
+  if (directe && (await clePontValide(directe))) return true
   const autorisation = requete.headers.get('authorization') || ''
   const bearer = autorisation.replace(/^Bearer\s+/i, '')
-  return bearer !== '' && verifyAdminKey(bearer)
+  return bearer !== '' && (await clePontValide(bearer))
 }
 
 export async function GET(requete: Request) {
-  if (!clePartageeValide(requete)) {
+  if (!(await clePartageeValide(requete))) {
     return NextResponse.json({ erreur: 'Non autorisé.' }, { status: 401 })
   }
   const depot = obtenirDepotSite()

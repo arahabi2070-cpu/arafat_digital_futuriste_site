@@ -2,7 +2,7 @@ import { type NextRequest, NextResponse } from "next/server"
 import { verifyAdminKey, createAdminSession, destroyAdminSession, adminKeyConfigured } from "@/lib/admin-auth"
 
 export async function POST(request: NextRequest) {
-  if (!adminKeyConfigured()) {
+  if (!(await adminKeyConfigured())) {
     return NextResponse.json(
       { error: "La clé administrateur n'est pas configurée sur le serveur (ADMIN_API_KEY)." },
       { status: 503 },
@@ -11,7 +11,7 @@ export async function POST(request: NextRequest) {
 
   try {
     const { key } = await request.json()
-    if (typeof key !== "string" || !verifyAdminKey(key)) {
+    if (typeof key !== "string" || !(await verifyAdminKey(key))) {
       return NextResponse.json({ error: "Clé incorrecte" }, { status: 401 })
     }
     await createAdminSession()

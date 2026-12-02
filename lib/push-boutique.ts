@@ -5,10 +5,12 @@
  * Le site n'a pas d'infrastructure de notification : quand un
  * message de contact ou un avis service est enregistré ici, ce
  * module appelle le point d'entrée de la boutique,
- * POST {BOUTIQUE_URL}/api/push/notifier, authentifié par la clé
- * d'administration partagée (en-tête « x-admin-key »). La
- * boutique envoie alors la notification aux appareils abonnés
- * du propriétaire.
+ * POST {BOUTIQUE_URL}/api/push/notifier, authentifié par le
+ * jeton d'administration partagé (en-tête « x-admin-key ») —
+ * l'empreinte de la clé si elle a été définie en base
+ * (lib/cle-admin.ts, elle fait foi des deux côtés), sinon la
+ * clé ADMIN_API_KEY brute. La boutique envoie alors la
+ * notification aux appareils abonnés du propriétaire.
  *
  * Échec doux, par construction : l'appel part en arrière-plan
  * (after de Next.js), sa réponse n'est pas attendue, et toute
@@ -19,6 +21,7 @@
 
 import { after } from 'next/server'
 import { URL_BOUTIQUE_PUBLIQUE } from './catalogue-boutique'
+import { empreinteCleAdmin } from './cle-admin'
 
 export type TypeNotificationSite = 'avis' | 'messages'
 
@@ -31,9 +34,9 @@ export interface NotificationSite {
 }
 
 export function notifierBoutiquePush(notification: NotificationSite): void {
-  const cle = process.env.ADMIN_API_KEY
-  if (!cle) return
   const tache = (async () => {
+    const cle = (await empreinteCleAdmin()) ?? process.env.ADMIN_API_KEY
+    if (!cle) return
     try {
       await fetch(`${URL_BOUTIQUE_PUBLIQUE}/api/push/notifier`, {
         method: 'POST',
