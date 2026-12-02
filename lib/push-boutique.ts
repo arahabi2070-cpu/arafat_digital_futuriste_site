@@ -1,27 +1,33 @@
 /**
  * Déclencheurs push du site vers la boutique (Phase 4 du plan
- * console ; voir le README, section « Console et notifications »).
+ * console ; signature §28 — voir le README, section « Console et
+ * notifications »).
  *
  * Le site n'a pas d'infrastructure de notification : quand un
  * message de contact ou un avis service est enregistré ici, ce
  * module appelle le point d'entrée de la boutique,
- * POST {BOUTIQUE_URL}/api/push/notifier, authentifié par le
- * jeton d'administration partagé (en-tête « x-admin-key ») —
- * l'empreinte de la clé si elle a été définie en base
- * (lib/cle-admin.ts, elle fait foi des deux côtés), sinon la
- * clé ADMIN_API_KEY brute. La boutique envoie alors la
- * notification aux appareils abonnés du propriétaire.
+ * POST {BOUTIQUE_URL}/api/push/notifier. La boutique envoie alors
+ * la notification aux appareils abonnés du propriétaire — les
+ * abonnements vivent sur l'origine de la CONSOLE indépendante, et
+ * l'URL transmise est un chemin de la console (/admin/site/…),
+ * résolu par la boutique contre son URL_CONSOLE.
+ *
+ * Authentification : SIGNATURE HMAC de l'appel avec le secret
+ * DÉDIÉ à la paire site↔boutique (SECRET_SITE_BOUTIQUE) — ni la
+ * clé d'administration, ni le secret de la console. Le site ne
+ * connaît aucun autre secret inter-services. Sans le secret,
+ * l'appel n'est tout simplement pas tenté.
  *
  * Échec doux, par construction : l'appel part en arrière-plan
  * (after de Next.js), sa réponse n'est pas attendue, et toute
- * erreur — boutique injoignable, clé absente — est absorbée en
+ * erreur — boutique injoignable, secret absent — est absorbée en
  * silence. L'enregistrement du message ou de l'avis, lui, ne
  * dépend jamais de cet appel.
  */
 
 import { after } from 'next/server'
 import { URL_BOUTIQUE_PUBLIQUE } from './catalogue-boutique'
-import { empreinteCleAdmin } from './cle-admin'
+import { entetesSignature } from './signature-console'
 
 export type TypeNotificationSite = 'avis' | 'messages'
 
@@ -29,22 +35,25 @@ export interface NotificationSite {
   type: TypeNotificationSite
   titre: string
   corps: string
-  /** Écran de l'administration du site à ouvrir au clic. */
+  /** Écran de la CONSOLE à ouvrir au clic (chemin /admin/site/…). */
   url: string
 }
 
+const CHEMIN_NOTIFIER = '/api/push/notifier'
+
 export function notifierBoutiquePush(notification: NotificationSite): void {
   const tache = (async () => {
-    const cle = (await empreinteCleAdmin()) ?? process.env.ADMIN_API_KEY
-    if (!cle) return
+    const secret = process.env.SECRET_SITE_BOUTIQUE
+    if (!secret) return
     try {
-      await fetch(`${URL_BOUTIQUE_PUBLIQUE}/api/push/notifier`, {
+      const corps = JSON.stringify(notification)
+      await fetch(`${URL_BOUTIQUE_PUBLIQUE}${CHEMIN_NOTIFIER}`, {
         method: 'POST',
         headers: {
           'content-type': 'application/json',
-          'x-admin-key': cle,
+          ...entetesSignature(secret, 'POST', CHEMIN_NOTIFIER, corps),
         },
-        body: JSON.stringify(notification),
+        body: corps,
         signal: AbortSignal.timeout(5000),
       })
     } catch {

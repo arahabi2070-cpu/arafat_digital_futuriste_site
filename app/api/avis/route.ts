@@ -100,7 +100,7 @@ export async function POST(requete: Request) {
     type: 'avis',
     titre: 'Nouvel avis en attente de modération',
     corps: `${avis.nom} — ${avis.note}/5`,
-    url: 'https://adf-go.vercel.app/admin',
+    url: '/admin/site/avis',
   })
   return NextResponse.json({ ok: true, statut: avis.statut }, { status: 201 })
 }

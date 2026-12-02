@@ -75,7 +75,7 @@ export async function POST(requete: Request) {
       type: 'messages',
       titre: 'Nouveau message sur le site',
       corps: `${message.nom}${message.service ? ` — ${message.service}` : ''}`,
-      url: 'https://adf-go.vercel.app/admin',
+      url: '/admin/site/messages',
     })
     return NextResponse.json({ enregistre: true })
   } catch (erreur) {
