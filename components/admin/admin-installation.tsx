@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button"
 import { KeyRound, Loader2, Lock, User } from "lucide-react"
 
 /**
- * Formulaire d'installation de la clé d'administration — la page
+ * Formulaire d'installation de la clé d'administration, la page
  * unique de première définition (chemin aléatoire, usage unique :
  * dès qu'une empreinte existe en base, la page répond 404).
  *

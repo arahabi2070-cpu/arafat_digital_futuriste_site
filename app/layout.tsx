@@ -17,7 +17,7 @@ const description = 'Depuis Garoua, ADF accompagne en ligne partout au Cameroun 
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: 'ADF Arafat Digital Futuriste — Design graphique à Garoua', template: '%s | ADF Arafat Digital Futuriste' },
+  title: { default: 'ADF Arafat Digital Futuriste, Design graphique à Garoua', template: '%s | ADF Arafat Digital Futuriste' },
   description,
   applicationName: siteName,
   authors: [{ name: siteName }],
@@ -38,8 +38,8 @@ export const metadata: Metadata = {
   generator: 'Next.js',
   verification: { google: 'Y2C5vvdefxQwED4irSIHdDJOiFOPpj2dDha6hre9d_s' },
   keywords: ['ADF', 'Arafat Digital Futuriste', 'création site web Cameroun', 'boutique en ligne Cameroun', 'communication promotionnelle Garoua', 'campagne publicitaire Garoua', 'publicité pour école Cameroun', 'publicité entreprise Garoua', 'publicité supermarché Garoua', 'design graphique à Garoua', 'vidéo publicitaire Garoua'],
-  openGraph: { title: 'ADF Arafat Digital Futuriste — Design graphique à Garoua', description, url: siteUrl, type: 'website', locale: 'fr_FR', siteName, images: [{ url: '/hero-studio.png', width: 1200, height: 630, alt: 'ADF Arafat Digital Futuriste — studio de design graphique à Garoua' }] },
-  twitter: { card: 'summary_large_image', title: 'ADF Arafat Digital Futuriste — Design graphique à Garoua', description, images: ['/hero-studio.png'] },
+  openGraph: { title: 'ADF Arafat Digital Futuriste, Design graphique à Garoua', description, url: siteUrl, type: 'website', locale: 'fr_FR', siteName, images: [{ url: '/hero-studio.png', width: 1200, height: 630, alt: 'ADF Arafat Digital Futuriste, studio de design graphique à Garoua' }] },
+  twitter: { card: 'summary_large_image', title: 'ADF Arafat Digital Futuriste, Design graphique à Garoua', description, images: ['/hero-studio.png'] },
   icons: { icon: '/favicon.png', shortcut: '/favicon.png', apple: '/apple-icon.png' },
 }
 

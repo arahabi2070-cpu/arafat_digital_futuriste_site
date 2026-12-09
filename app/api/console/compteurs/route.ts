@@ -1,5 +1,5 @@
 /**
- * GET /api/console/compteurs — compteurs du site pour la console
+ * GET /api/console/compteurs, compteurs du site pour la console
  * indépendante (§28) : { avisEnAttente, messagesNonLus }, deux
  * nombres, jamais de contenu.
  *
@@ -8,7 +8,7 @@
  * console↔site (SECRET_CONSOLE_SITE). Sans signature valide : 401.
  *
  * Sans base configurée, la route répond { nonConfigure: true } :
- * la console affiche alors « — » pour la part du site, sans erreur.
+ * la console affiche alors «, » pour la part du site, sans erreur.
  */
 import { NextResponse } from 'next/server'
 import { obtenirDepotSite } from '@/lib/avis-messages'

@@ -8,7 +8,7 @@ import type { AvisService, StatutAvisService } from "@/lib/avis-messages"
 
 /**
  * Section « Avis services » de l'administration du site (Phase 2) :
- * file de modération — approuver (publier), masquer, remettre en
+ * file de modération, approuver (publier), masquer, remettre en
  * attente, supprimer. Sans base configurée, l'écran affiche son état
  * propre (« base non configurée »), pas une erreur.
  */
@@ -17,7 +17,7 @@ const fetcher = (url: string) => fetch(url).then((r) => r.json())
 
 const LIBELLES_STATUT: Record<StatutAvisService, string> = {
   en_attente: "En attente",
-  approuve: "Approuvé — public",
+  approuve: "Approuvé, public",
   masque: "Masqué",
 }
 
@@ -129,7 +129,7 @@ export function AdminAvis() {
       <h2 className="text-2xl font-bold md:text-3xl">Avis services</h2>
       <p className="mt-1 text-sm text-muted-foreground">
         Les avis laissés sur le site naissent « en attente » : rien n’est
-        public avant votre décision. Modérez les abus — jamais les
+        public avant votre décision. Modérez les abus, jamais les
         critiques honnêtes.
       </p>
 
@@ -143,7 +143,7 @@ export function AdminAvis() {
         </p>
       ) : data?.erreurLecture ? (
         <p className="mt-6 rounded-xl border border-destructive/30 bg-destructive/5 px-4 py-8 text-center text-sm text-destructive">
-          Lecture de la base impossible pour le moment — réessayez dans un
+          Lecture de la base impossible pour le moment, réessayez dans un
           instant.
         </p>
       ) : (

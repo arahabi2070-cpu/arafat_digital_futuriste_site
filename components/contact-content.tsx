@@ -21,7 +21,7 @@ export function ContactContent() {
     const details = String(fd.get("details") || "")
 
     // Archivage du message dans la boîte de réception de
-    // l'administration (Phase 2) : requête lancée SANS attendre —
+    // l'administration (Phase 2) : requête lancée SANS attendre,
     // le départ WhatsApp ci-dessous reste le parcours principal et
     // n'est jamais retardé ni bloqué par l'enregistrement. Sans base
     // configurée côté serveur, l'API répond simplement

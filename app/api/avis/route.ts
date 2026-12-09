@@ -9,10 +9,10 @@ import { envoiAutorise, ipDepuisRequete } from '@/lib/limitation'
 import { notifierBoutiquePush } from '@/lib/push-boutique'
 
 /**
- * POST /api/avis — dépôt public d'un avis sur un service (Phase 2,
+ * POST /api/avis, dépôt public d'un avis sur un service (Phase 2,
  * volet site). L'avis naît « en attente » : rien n'est public avant
  * la modération dans l'administration. Sans base configurée, la
- * route répond 503 — le formulaire n'est de toute façon pas affiché
+ * route répond 503, le formulaire n'est de toute façon pas affiché
  * dans ce cas (la section Avis ne se rend pas).
  */
 
@@ -94,12 +94,12 @@ export async function POST(requete: Request) {
       { status: 500 },
     )
   }
-  // Phase 4 — le propriétaire est prévenu qu'un avis attend sa
+  // Phase 4, le propriétaire est prévenu qu'un avis attend sa
   // modération (via la boutique, en arrière-plan, échec absorbé).
   notifierBoutiquePush({
     type: 'avis',
     titre: 'Nouvel avis en attente de modération',
-    corps: `${avis.nom} — ${avis.note}/5`,
+    corps: `${avis.nom}, ${avis.note}/5`,
     url: '/admin/site/avis',
   })
   return NextResponse.json({ ok: true, statut: avis.statut }, { status: 201 })

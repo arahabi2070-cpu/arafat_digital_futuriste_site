@@ -11,7 +11,7 @@ import { SERVICE_KEYS, type ServiceKey } from '@/lib/i18n'
  * note moyenne et avis approuvés (données fournies par le composant
  * serveur), puis le formulaire public. L'avis envoyé part « en
  * attente » : le visiteur est prévenu qu'il paraîtra après
- * validation — il ne s'affiche jamais immédiatement.
+ * validation, il ne s'affiche jamais immédiatement.
  */
 
 export interface AvisPublic {

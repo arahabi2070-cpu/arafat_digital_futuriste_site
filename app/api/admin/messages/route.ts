@@ -4,10 +4,10 @@ import { obtenirDepotSite } from '@/lib/avis-messages'
 
 /**
  * Boîte de réception des messages du formulaire de contact
- * (administration du site — Phase 2).
+ * (administration du site, Phase 2).
  * GET   : tous les messages, récents d'abord + compteur de non-lus.
- * PATCH : { id, lu } — marquer lu / non lu.
- * DELETE: { id } — suppression définitive.
+ * PATCH : { id, lu }, marquer lu / non lu.
+ * DELETE: { id }, suppression définitive.
  * Gardées par la session administrateur existante. Sans base, GET
  * répond { baseConfiguree: false } (état propre, pas une erreur).
  */

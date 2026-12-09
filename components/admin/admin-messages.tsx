@@ -8,7 +8,7 @@ import type { MessageContact } from "@/lib/avis-messages"
 /**
  * Section « Messages » de l'administration du site (Phase 2) : la
  * boîte de réception des messages enregistrés par le formulaire de
- * contact — en plus du départ WhatsApp, qui reste le parcours du
+ * contact, en plus du départ WhatsApp, qui reste le parcours du
  * visiteur. Non lu / lu, coordonnées, et réponse en un toucher via
  * WhatsApp quand le visiteur a laissé son téléphone.
  */
@@ -88,7 +88,7 @@ export function AdminMessages() {
         </p>
       ) : data?.erreurLecture ? (
         <p className="mt-6 rounded-xl border border-destructive/30 bg-destructive/5 px-4 py-8 text-center text-sm text-destructive">
-          Lecture de la base impossible pour le moment — réessayez dans un
+          Lecture de la base impossible pour le moment, réessayez dans un
           instant.
         </p>
       ) : messages.length === 0 ? (

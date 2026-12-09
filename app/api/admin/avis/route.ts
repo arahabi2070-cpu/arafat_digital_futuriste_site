@@ -6,10 +6,10 @@ import {
 } from '@/lib/avis-messages'
 
 /**
- * Modération des avis services (administration du site — Phase 2).
+ * Modération des avis services (administration du site, Phase 2).
  * GET   : tous les avis + l'état de la base.
- * PATCH : { id, statut } — approuver, masquer, remettre en attente.
- * DELETE: { id } — suppression définitive.
+ * PATCH : { id, statut }, approuver, masquer, remettre en attente.
+ * DELETE: { id }, suppression définitive.
  * Gardées par la session administrateur existante. Sans base, GET
  * répond { baseConfiguree: false } pour que l'écran affiche son état
  * propre au lieu d'une erreur.

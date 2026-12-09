@@ -6,7 +6,7 @@ import {
 import { ReviewsContent, type AvisPublic } from './reviews-content'
 
 /**
- * Section « Avis » de la page d'accueil (Phase 2, volet site) —
+ * Section « Avis » de la page d'accueil (Phase 2, volet site),
  * composant SERVEUR : il lit les avis approuvés dans la base du site
  * et les rend dans le HTML public, avec les données structurées
  * schema.org (Review + AggregateRating) pour Google.
@@ -16,7 +16,7 @@ import { ReviewsContent, type AvisPublic } from './reviews-content'
  * formulaire, ni emplacement vide. Avec une base mais aucun avis
  * approuvé, elle rend le formulaire et un état vide honnête ; la
  * moyenne et le JSON-LD n'apparaissent qu'avec au moins un avis
- * approuvé — aucune note inventée.
+ * approuvé, aucune note inventée.
  */
 export async function ReviewsSection() {
   const depot = obtenirDepotSite()

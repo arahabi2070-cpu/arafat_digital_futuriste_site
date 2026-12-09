@@ -8,15 +8,15 @@ import { WhatsAppButton } from '@/components/contact-buttons'
 import type { ProduitPublicBoutique } from '@/lib/catalogue-boutique'
 
 /**
- * Contenu de la section « Boutique » — composant client (textes
+ * Contenu de la section « Boutique », composant client (textes
  * FR/EN via le LanguageProvider), alimenté par le composant
  * serveur ShopSection : les produits numériques viennent du flux
  * public de la boutique (étape 3b). L'offre du livre IMPRIMÉ
  * ci-dessous est celle du site, présentée séparément : elle ne
  * fait pas partie du flux et ne s'y mélange jamais.
  *
- * Repli (étape 3a) : sans produit reçu — flux injoignable ou
- * catalogue vide — la section affiche exactement son état
+ * Repli (étape 3a) : sans produit reçu, flux injoignable ou
+ * catalogue vide, la section affiche exactement son état
  * d'origine : l'offre imprimée et les deux boutons en nouvel
  * onglet (version numérique, boutique). Aucune erreur visible.
  */

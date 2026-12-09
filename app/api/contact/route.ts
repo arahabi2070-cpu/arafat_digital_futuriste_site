@@ -8,14 +8,14 @@ import { envoiAutorise, ipDepuisRequete } from '@/lib/limitation'
 import { notifierBoutiquePush } from '@/lib/push-boutique'
 
 /**
- * POST /api/contact — enregistrement d'un message du formulaire de
+ * POST /api/contact, enregistrement d'un message du formulaire de
  * contact (Phase 2, volet site).
  *
  * Le départ WhatsApp du formulaire est INCHANGÉ et reste le parcours
  * principal : cette route ne fait qu'archiver le message dans la
  * boîte de réception de l'administration, quand la base du site est
  * configurée. Sans base (état actuel de production), elle répond
- * { enregistre: false } — le visiteur ne voit aucune différence,
+ * { enregistre: false }, le visiteur ne voit aucune différence,
  * aucune erreur. Même contrat si la base tombe en panne : le message
  * part sur WhatsApp, l'archivage est un plus, jamais un prérequis.
  */
@@ -68,13 +68,13 @@ export async function POST(requete: Request) {
 
   try {
     await depot.creerMessage(message)
-    // Phase 4 — le propriétaire est prévenu sur son téléphone
+    // Phase 4, le propriétaire est prévenu sur son téléphone
     // (via la boutique, en arrière-plan, échec absorbé) : un
     // nouveau message l'attend dans sa boîte de réception.
     notifierBoutiquePush({
       type: 'messages',
       titre: 'Nouveau message sur le site',
-      corps: `${message.nom}${message.service ? ` — ${message.service}` : ''}`,
+      corps: `${message.nom}${message.service ? `, ${message.service}` : ''}`,
       url: '/admin/site/messages',
     })
     return NextResponse.json({ enregistre: true })

@@ -5,7 +5,7 @@ import {
 import { ShopContent } from './shop-content'
 
 /**
- * Section « Boutique » de la page d'accueil — composant SERVEUR
+ * Section « Boutique » de la page d'accueil, composant SERVEUR
  * (étape 3b du plan console) : il lit le catalogue public de la
  * boutique (produits actifs, prix, visuels) et le passe au
  * composant client ShopContent, qui rend les textes FR/EN.
@@ -16,7 +16,7 @@ import { ShopContent } from './shop-content'
  * propre au site, est rendue par ShopContent, séparément.
  *
  * Repli : si le flux est injoignable ou vide, `produits` est
- * vide et ShopContent affiche l'état « liens » de l'étape 3a —
+ * vide et ShopContent affiche l'état « liens » de l'étape 3a,
  * la section n'est jamais cassée.
  */
 export async function ShopSection() {
