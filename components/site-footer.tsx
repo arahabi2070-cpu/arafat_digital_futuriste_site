@@ -16,7 +16,7 @@ export function SiteFooter() {
           <div className="flex items-center gap-2.5">
             <Image src="/adf-logo.png" alt="ADF Arafat Digital Futuriste" width={48} height={48} className="size-12 object-contain" />
             <div>
-              <p className="font-display text-lg font-bold leading-none">ADF</p>
+              <p className="brand-text-gradient font-display text-lg font-bold leading-none">ADF</p>
               <p className="text-xs text-muted-foreground">Arafat Digital Futuriste</p>
             </div>
           </div>

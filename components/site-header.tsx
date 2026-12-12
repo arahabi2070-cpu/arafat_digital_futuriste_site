@@ -29,7 +29,7 @@ export function SiteHeader() {
         <Link href="/" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
           <Image src="/adf-logo.png" alt="ADF Arafat Digital Futuriste" width={48} height={48} className="size-12 object-contain" priority />
           <span className="flex flex-col leading-none">
-            <span className="font-display text-lg font-bold tracking-tight">ADF</span>
+            <span className="brand-text-gradient font-display text-lg font-bold tracking-tight">ADF</span>
             <span className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">Arafat Digital Futuriste</span>
           </span>
         </Link>
