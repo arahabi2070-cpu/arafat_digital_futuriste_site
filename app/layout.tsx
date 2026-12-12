@@ -40,7 +40,14 @@ export const metadata: Metadata = {
   keywords: ['ADF', 'Arafat Digital Futuriste', 'création site web Cameroun', 'boutique en ligne Cameroun', 'communication promotionnelle Garoua', 'campagne publicitaire Garoua', 'publicité pour école Cameroun', 'publicité entreprise Garoua', 'publicité supermarché Garoua', 'design graphique à Garoua', 'vidéo publicitaire Garoua'],
   openGraph: { title: 'ADF Arafat Digital Futuriste, Design graphique à Garoua', description, url: siteUrl, type: 'website', locale: 'fr_FR', siteName, images: [{ url: '/hero-studio.png', width: 1200, height: 630, alt: 'ADF Arafat Digital Futuriste, studio de design graphique à Garoua' }] },
   twitter: { card: 'summary_large_image', title: 'ADF Arafat Digital Futuriste, Design graphique à Garoua', description, images: ['/hero-studio.png'] },
-  icons: { icon: '/favicon.png', shortcut: '/favicon.png', apple: '/apple-icon.png' },
+  icons: {
+    icon: [
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+      { url: '/favicon.png', type: 'image/png' },
+    ],
+    shortcut: '/favicon.png',
+    apple: '/apple-icon.png',
+  },
 }
 
 export const viewport: Viewport = { colorScheme: 'light', themeColor: '#ffffff' }
