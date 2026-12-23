@@ -62,7 +62,7 @@ export function SiteFooter() {
       </div>
 
       <div className="border-t border-border">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-5 text-xs text-muted-foreground sm:flex-row sm:px-6">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 pt-5 pb-24 text-xs text-muted-foreground sm:flex-row sm:px-6 sm:pb-5">
           <p>© {new Date().getFullYear()} {CONTACT.company}. {t.footer.rights}</p>
           <Link href="/mentions-legales" className="hover:text-primary">{t.footer.legal}</Link>
         </div>

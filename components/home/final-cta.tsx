@@ -22,7 +22,7 @@ export function FinalCta() {
               size="lg"
               className="shadow-xl ring-2 ring-white/60"
             />
-            <CallButton size="lg" className="border-primary-foreground/30 bg-primary-foreground/10 !text-primary-foreground hover:bg-primary-foreground/20" />
+            <CallButton size="lg" className="border-white bg-white text-[#081826] shadow-xl hover:bg-white/90" />
           </div>
           <p className="text-sm font-medium text-primary-foreground/80">{CONTACT.phoneDisplay}</p>
         </div>

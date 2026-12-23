@@ -1,7 +1,7 @@
 export type Locale = 'fr' | 'en'
 
 export const CONTACT = {
-  phoneDisplay: '+237 695 928 319',
+  phoneDisplay: '+237 695 92 83 19',
   phoneRaw: '+237695928319',
   whatsapp: '237695928319',
   city: 'Garoua, Cameroun',
@@ -177,7 +177,8 @@ export const fr = {
     subtitle: 'Des avis réels de clients, publiés après validation. Je lis chacun d’eux personnellement.',
     averageLabel: 'Note moyenne',
     publishedCount: 'avis publiés',
-    empty: 'Aucun avis publié pour le moment — le vôtre peut être le premier.',
+    publishedCountOne: 'avis publié',
+    empty: 'Aucun avis publié pour le moment, le vôtre peut être le premier.',
     formTitle: 'Laisser un avis',
     formName: 'Votre nom',
     formService: 'Service concerné',
@@ -198,7 +199,7 @@ export const fr = {
     hostingTitle: 'Hébergement',
     hostingText: "Ce site est hébergé par Vercel Inc. (vercel.com).",
     contactTitle: 'Contact',
-    contactText: "Pour toute question relative à ce site, vous pouvez joindre ADF par téléphone ou WhatsApp au +237 695 928 319.",
+    contactText: "Pour toute question relative à ce site, vous pouvez joindre ADF par téléphone ou WhatsApp au +237 695 92 83 19.",
   },
   contactPage: {
     kicker: 'Parlons de votre projet',
@@ -387,7 +388,8 @@ export const en: Dict = {
     subtitle: 'Real reviews from clients, published after approval. I personally read every one of them.',
     averageLabel: 'Average rating',
     publishedCount: 'published reviews',
-    empty: 'No review published yet — yours could be the first.',
+    publishedCountOne: 'published review',
+    empty: 'No review published yet, yours could be the first.',
     formTitle: 'Leave a review',
     formName: 'Your name',
     formService: 'Service concerned',
@@ -408,7 +410,7 @@ export const en: Dict = {
     hostingTitle: 'Hosting',
     hostingText: "This website is hosted by Vercel Inc. (vercel.com).",
     contactTitle: 'Contact',
-    contactText: "For any question about this website, you can reach ADF by phone or WhatsApp at +237 695 928 319.",
+    contactText: "For any question about this website, you can reach ADF by phone or WhatsApp at +237 695 92 83 19.",
   },
   contactPage: {
     kicker: 'Let’s talk about your project',

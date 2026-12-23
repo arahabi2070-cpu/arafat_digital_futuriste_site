@@ -40,7 +40,9 @@ export function ServiceCard({ serviceKey, detailed }: { serviceKey: ServiceKey; 
 
       <div className="mt-6 flex items-end justify-between gap-3 border-t border-border pt-5">
         <div>
+          {s.price !== 'Sur devis' && s.price !== 'Quote' && (
           <p className="text-xs text-muted-foreground">{t.common.from}</p>
+        )}
           <p className="font-display text-2xl font-bold">
             {s.price} {s.price !== 'Sur devis' && s.price !== 'Quote' && <span className="text-sm font-medium text-muted-foreground">{t.common.fcfa}</span>}
           </p>

@@ -101,7 +101,7 @@ export function ReviewsContent({
                 /5
               </strong>
               <span className="text-sm text-muted-foreground">
-                {t.reviews.averageLabel} · {avis.length} {t.reviews.publishedCount}
+                {t.reviews.averageLabel} · {avis.length} {avis.length > 1 ? t.reviews.publishedCount : t.reviews.publishedCountOne}
               </span>
             </p>
             <ul className="mx-auto mt-10 grid max-w-4xl gap-5 sm:grid-cols-2">

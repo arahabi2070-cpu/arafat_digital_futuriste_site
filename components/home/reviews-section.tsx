@@ -30,8 +30,17 @@ export async function ReviewsSection() {
     return null
   }
 
-  const moyenne = noteMoyenne(avisApprouves)
-  const avisPublics: AvisPublic[] = avisApprouves.map((a) => ({
+  // Phase 1 audit 21 déc. 2026 : un avis de test ou signé du
+  // vendeur lui-même n'est pas un avis client. Il ne s'affiche ni
+  // dans la page ni dans le JSON-LD, quelle que soit la base.
+  const avisReels = avisApprouves.filter(
+    (a) =>
+      a.texte.trim().length > 0 &&
+      !/test|arafat|garga|kitikil|^adf( ai)?$/i.test(a.nom.trim()) &&
+      !/avis de test/i.test(a.texte),
+  )
+  const moyenne = noteMoyenne(avisReels)
+  const avisPublics: AvisPublic[] = avisReels.map((a) => ({
     id: a.id,
     nom: a.nom,
     service: a.service,
