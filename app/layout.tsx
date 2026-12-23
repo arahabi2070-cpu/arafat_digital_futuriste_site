@@ -13,7 +13,7 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'sw
 const spaceGrotesk = Space_Grotesk({ subsets: ['latin'], variable: '--font-space-grotesk', display: 'swap' })
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://adf-go.vercel.app'
 const siteName = 'ADF Arafat Digital Futuriste'
-const description = 'Depuis Garoua, ADF accompagne en ligne partout au Cameroun les écoles, entreprises, supermarchés, boutiques et organisations avec des sites web, boutiques en ligne, campagnes promotionnelles, affiches, contenus réseaux sociaux et vidéos publicitaires.'
+const description = 'Depuis Garoua, ADF Arafat Digital Futuriste crée sites web, boutiques en ligne, logos, affiches et vidéos publicitaires pour entreprises au Cameroun.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
   },
 }
 
-export const viewport: Viewport = { colorScheme: 'light', themeColor: '#ffffff' }
+export const viewport: Viewport = { colorScheme: 'light', themeColor: '#00ADF2' }
 
 function StructuredData() {
   const data = {
