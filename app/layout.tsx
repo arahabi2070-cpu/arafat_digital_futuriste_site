@@ -35,7 +35,6 @@ export const metadata: Metadata = {
       'max-video-preview': -1,
     },
   },
-  generator: 'Next.js',
   verification: { google: 'Y2C5vvdefxQwED4irSIHdDJOiFOPpj2dDha6hre9d_s' },
   keywords: ['ADF', 'Arafat Digital Futuriste', 'création site web Cameroun', 'boutique en ligne Cameroun', 'communication promotionnelle Garoua', 'campagne publicitaire Garoua', 'publicité pour école Cameroun', 'publicité entreprise Garoua', 'publicité supermarché Garoua', 'design graphique à Garoua', 'vidéo publicitaire Garoua'],
   openGraph: { title: 'ADF Arafat Digital Futuriste, Design graphique à Garoua', description, url: siteUrl, type: 'website', locale: 'fr_FR', siteName, images: [{ url: '/hero-studio.png', width: 1200, height: 630, alt: 'ADF Arafat Digital Futuriste, studio de design graphique à Garoua' }] },
