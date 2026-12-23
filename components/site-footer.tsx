@@ -10,7 +10,12 @@ export function SiteFooter() {
   const { t } = useLanguage()
 
   return (
-    <footer className="border-t border-border bg-secondary/40">
+    <footer className="bg-white">
+      <div className="brand-gradient px-4 py-3 text-center text-sm font-bold text-white sm:px-6">
+        ADF, Arafat Digital Futuriste, Garoua, Cameroun
+        <span className="mx-2" aria-hidden>|</span>
+        WhatsApp / Appels : {CONTACT.phoneDisplay}
+      </div>
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-4">
         <div className="md:col-span-2">
           <div className="flex items-center gap-2.5">
@@ -61,10 +66,10 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div className="border-t border-border">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 pt-5 pb-24 text-xs text-muted-foreground sm:flex-row sm:px-6 sm:pb-5">
+      <div className="brand-gradient">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 pt-5 pb-24 text-xs font-semibold text-white sm:flex-row sm:px-6 sm:pb-5">
           <p>© {new Date().getFullYear()} {CONTACT.company}. {t.footer.rights}</p>
-          <Link href="/mentions-legales" className="hover:text-primary">{t.footer.legal}</Link>
+          <Link href="/mentions-legales" className="hover:underline">{t.footer.legal}</Link>
         </div>
       </div>
     </footer>
