@@ -47,3 +47,71 @@ export function ipDepuisRequete(requete: Request): string {
   }
   return requete.headers.get('x-real-ip')?.trim() || 'inconnue'
 }
+
+/* --- Limitation des échecs de connexion admin (audit 24 déc. 2026) --- */
+
+const globalEchecs = globalThis as unknown as {
+  __adfEchecsConnexion?: Map<string, { debut: number; nombre: number }>
+}
+
+export const MAX_ECHECS_CONNEXION = 5
+export const FENETRE_ECHECS_MS = 60 * 60 * 1000
+
+function carteEchecs() {
+  if (!globalEchecs.__adfEchecsConnexion) {
+    globalEchecs.__adfEchecsConnexion = new Map()
+  }
+  return globalEchecs.__adfEchecsConnexion
+}
+
+function entreeEchecs(cle: string) {
+  const carte = carteEchecs()
+  const entree = carte.get(cle)
+  if (entree && Date.now() - entree.debut > FENETRE_ECHECS_MS) {
+    carte.delete(cle)
+    return undefined
+  }
+  return entree
+}
+
+/** true si l'IP a atteint 5 échecs dans l'heure : connexion refusée. */
+export function connexionBloquee(cle: string): {
+  bloquee: boolean
+  retryAfterSec: number
+} {
+  const entree = entreeEchecs(cle)
+  if (!entree || entree.nombre < MAX_ECHECS_CONNEXION) {
+    return { bloquee: false, retryAfterSec: 0 }
+  }
+  const reste = entree.debut + FENETRE_ECHECS_MS - Date.now()
+  return { bloquee: true, retryAfterSec: Math.max(1, Math.ceil(reste / 1000)) }
+}
+
+/**
+ * Comptabilise un échec et renvoie le délai progressif à appliquer
+ * avant la réponse (0,5 s, 1 s, 2 s, 4 s, puis blocage à 5 échecs).
+ */
+export function enregistrerEchecConnexion(cle: string): {
+  nombre: number
+  delaiMs: number
+  bloquee: boolean
+  retryAfterSec: number
+} {
+  const carte = carteEchecs()
+  const existante = entreeEchecs(cle)
+  const entree = existante ?? { debut: Date.now(), nombre: 0 }
+  entree.nombre += 1
+  carte.set(cle, entree)
+  const delaiMs = Math.min(500 * 2 ** (entree.nombre - 1), 4000)
+  const etat = connexionBloquee(cle)
+  return { nombre: entree.nombre, delaiMs, ...etat }
+}
+
+/** Connexion réussie : le compteur d'échecs de l'IP repart à zéro. */
+export function reinitialiserEchecsConnexion(cle: string): void {
+  carteEchecs().delete(cle)
+}
+
+export function attendre(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms))
+}

@@ -7,6 +7,9 @@ import {
   updatePortfolioItemFromBlob,
   type PortfolioCategory,
   PORTFOLIO_MAX_FILE_SIZE,
+  extensionAutorisee,
+  typeDeclareAutorise,
+  typeReelAutorise,
   type UploadedBlob,
 } from "@/lib/portfolio"
 import { isAdminAuthenticated } from "@/lib/admin-auth"
@@ -30,6 +33,9 @@ function parseUploadedBlob(formData: FormData): UploadedBlob | undefined {
   const size = Number(formData.get("blobSize") || 0)
   if (!pathname.startsWith("portfolio/files/")) throw new Error("Fichier Blob invalide")
   if (size > PORTFOLIO_MAX_FILE_SIZE) throw new Error("Fichier trop lourd (maximum 25 Mo)")
+  if (!extensionAutorisee(pathname)) throw new Error("Format non autorisé : image ou vidéo uniquement")
+  const typeDeclare = String(formData.get("blobContentType") || "")
+  if (!typeDeclareAutorise(typeDeclare)) throw new Error("Format non autorisé : image ou vidéo uniquement")
   return {
     url,
     pathname,
@@ -39,9 +45,14 @@ function parseUploadedBlob(formData: FormData): UploadedBlob | undefined {
   }
 }
 
-function validateFile(file: File | null) {
+async function validateFile(file: File | null) {
   if (!file || file.size === 0) return "Aucun fichier fourni"
   if (file.size > PORTFOLIO_MAX_FILE_SIZE) return "Fichier trop lourd (maximum 25 Mo)"
+  if (!extensionAutorisee(file.name) || !typeDeclareAutorise(file.type)) {
+    return "Format non autorisé : image ou vidéo uniquement"
+  }
+  const octets = new Uint8Array(await file.slice(0, 16).arrayBuffer())
+  if (!typeReelAutorise(octets)) return "Format non autorisé : image ou vidéo uniquement"
   return null
 }
 
@@ -56,7 +67,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ item: await addPortfolioItemFromBlob({ ...fields, blob: uploadedBlob }) })
     }
     const file = formData.get("file") as File | null
-    const fileError = validateFile(file)
+    const fileError = await validateFile(file)
     if (fileError) return NextResponse.json({ error: fileError }, { status: 400 })
     return NextResponse.json({ item: await addPortfolioItem({ ...fields, file: file! }) })
   } catch (error) {
@@ -77,7 +88,7 @@ export async function PUT(request: NextRequest) {
     const uploadedBlob = parseUploadedBlob(formData)
     if (uploadedBlob) return NextResponse.json({ item: await updatePortfolioItemFromBlob(id, { ...fields, blob: uploadedBlob }) })
     const file = formData.get("file") as File | null
-    const fileError = file && file.size > 0 ? validateFile(file) : null
+    const fileError = file && file.size > 0 ? await validateFile(file) : null
     if (fileError) return NextResponse.json({ error: fileError }, { status: 400 })
     return NextResponse.json({ item: await updatePortfolioItem(id, { ...fields, file: file && file.size > 0 ? file : undefined }) })
   } catch (error) {

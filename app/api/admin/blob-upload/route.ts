@@ -1,7 +1,14 @@
 import { type NextRequest, NextResponse } from "next/server"
+import { del } from "@vercel/blob"
 import { handleUpload } from "@vercel/blob/client"
 import { isAdminAuthenticated } from "@/lib/admin-auth"
-import { PORTFOLIO_FILE_PREFIX, PORTFOLIO_MAX_FILE_SIZE } from "@/lib/portfolio"
+import {
+  PORTFOLIO_FILE_PREFIX,
+  PORTFOLIO_MAX_FILE_SIZE,
+  PORTFOLIO_TYPES_AUTORISES,
+  extensionAutorisee,
+  typeReelAutorise,
+} from "@/lib/portfolio"
 
 export const runtime = "nodejs"
 
@@ -18,15 +25,29 @@ export async function POST(request: NextRequest) {
       body,
       onBeforeGenerateToken: async (pathname, clientPayload, multipart) => {
         if (!pathname.startsWith(PORTFOLIO_FILE_PREFIX)) throw new Error("Chemin de fichier invalide")
+        if (!extensionAutorisee(pathname)) throw new Error("Format non autorisé : image ou vidéo uniquement")
         return {
-          allowedContentTypes: ["*/*"],
+          allowedContentTypes: [...PORTFOLIO_TYPES_AUTORISES],
           maximumSizeInBytes: PORTFOLIO_MAX_FILE_SIZE,
           addRandomSuffix: false,
           tokenPayload: clientPayload,
           validUntil: Date.now() + 10 * 60 * 1000,
         }
       },
-      onUploadCompleted: async () => undefined,
+      onUploadCompleted: async ({ blob }) => {
+        // Vérification du type réel : les octets de tête doivent être
+        // ceux d'une image ou d'une vidéo autorisée, sinon suppression.
+        try {
+          const res = await fetch(blob.url, { headers: { Range: "bytes=0-15" } })
+          const octets = new Uint8Array(await res.arrayBuffer())
+          if (!typeReelAutorise(octets)) {
+            await del(blob.url)
+            console.error("[portfolio] fichier rejeté, type réel non autorisé :", blob.pathname)
+          }
+        } catch (error) {
+          console.error("[portfolio] vérification du type réel impossible :", error)
+        }
+      },
     })
     return NextResponse.json(result)
   } catch (error) {
